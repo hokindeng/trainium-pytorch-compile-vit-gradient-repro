@@ -1,0 +1,39 @@
+$ python run.py 64
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+DIM=64 DEPTH=4 width=192 heads=3 tokens=197 batch=4
+loss      cpu 79.367554   eager 79.367531   compiled 79.367523
+gradient relative difference to CPU:   eager 5.7e-07   compiled 1.1e-01
+parameters with a wrong gradient: 42 of 54; worst:
+   backbone.blocks.3.norm1.weight   0.49
+   backbone.blocks.2.norm1.weight   0.49
+   backbone.blocks.2.norm1.bias     0.43
+   backbone.blocks.1.norm1.bias     0.41
+   backbone.blocks.3.norm1.bias     0.37
+RESULT: BUG REPRODUCED (compiled gradient differs from CPU, eager matches)
+
+$ python run.py 63
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+DIM=63 DEPTH=4 width=192 heads=3 tokens=197 batch=4
+loss      cpu 88.375000   eager 88.374985   compiled 88.374985
+gradient relative difference to CPU:   eager 5.6e-07   compiled 5.6e-07
+RESULT: gradients match
+
+$ python run.py 65
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+DIM=65 DEPTH=4 width=192 heads=3 tokens=197 batch=4
+loss      cpu 69.900421   eager 69.900398   compiled 69.900406
+gradient relative difference to CPU:   eager 5.7e-07   compiled 5.7e-07
+RESULT: gradients match
+
+$ python run.py 64 12
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+DIM=64 DEPTH=12 width=192 heads=3 tokens=197 batch=4
+loss      cpu 53.271347   eager 53.271355   compiled 53.271347
+gradient relative difference to CPU:   eager 7.2e-07   compiled 2.0e-01
+parameters with a wrong gradient: 138 of 150; worst:
+   backbone.blocks.3.norm1.weight   0.56
+   backbone.blocks.8.norm1.weight   0.52
+   backbone.blocks.3.norm1.bias     0.50
+   backbone.blocks.1.norm1.bias     0.46
+   backbone.blocks.1.norm1.weight   0.45
+RESULT: BUG REPRODUCED (compiled gradient differs from CPU, eager matches)
